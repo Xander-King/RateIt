@@ -8,7 +8,7 @@ import { searchUsers, searchTopics, searchItems } from "@/lib/actions/search";
 type Subject = "Users" | "Topics" | "Items";
 
 type Results =
-    | { subject: "Users"; data: { UserKey: string; UserName: string }[] }
+    | { subject: "Users"; data: { UserKey: string; UserName: string; ProfilePicUrl: string }[] }
     | { subject: "Topics"; data: { TopicKey: number; TopicName: string; IconUrl: string }[] }
     | { subject: "Items"; data: { ItemKey: number; ItemName: string; ImageUrl: string; PostRating: number }[] };
 
@@ -96,7 +96,14 @@ export default function Search() {
 
                     {!isPending && results?.subject === "Users" &&
                         results.data.map((user, i) => (
-                            <div key={i} className="card">
+                            <div key={i} className="card flex items-center gap-4">
+                                <Image 
+                                    src={user.ProfilePicUrl}
+                                    width={40}
+                                    height={40}
+                                    alt={`${user.UserName}'s profile picture`}
+                                    className="h-10 w-10 thumb"
+                                    />
                                 <Link href={`/User/${user.UserKey}`} className="link-accent">{user.UserName}</Link>
                             </div>
                         ))}

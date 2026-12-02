@@ -4,7 +4,3 @@
 //of the description?
 // TODO maybe try to get a new git branch just to practice git stuff.
 // TODO Item search not working
-// TODO user search should display profile pic
-// TODO Booming Topics not displaying.
-// TODO Item image not working
-

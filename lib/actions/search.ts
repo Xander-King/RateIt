@@ -7,11 +7,20 @@ export async function searchUsers(query: string) {
 
     const { data } = await supabase
         .from("UserInfo")
-        .select("UserKey, UserName")
+        .select("UserKey, UserName, ProfilePicPath")
         .ilike("UserName", `%${query}%`)
         .limit(20);
 
-    return (data ?? []) as { UserKey: string; UserName: string }[];
+        const users = (data ?? []) as { UserKey: string; UserName: string; ProfilePicPath: string }[];
+
+        return users.map((user) => {
+            const { data: {publicUrl} } = supabase.storage
+            .from("ProfilePic-images")
+            .getPublicUrl(user.ProfilePicPath);
+
+            return { UserKey: user.UserKey, UserName: user.UserName, ProfilePicUrl: publicUrl};
+        });
+
 }
 
 export async function searchTopics(query: string) {
@@ -62,6 +71,8 @@ export async function searchItems(query: string) {
         return [];
     }
 
+    // will need to create supabase functions that can take an array of item
+    // keys and return an array of their info. 
     const { data } = (await supabase.rpc("get_item_info", { ItemKeys: itemKeys })) as {
         data: { ItemKey: number; ItemName: string; PostRating: number }[] | null;
     };

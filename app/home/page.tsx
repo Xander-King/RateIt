@@ -115,7 +115,7 @@ export default async function Home() {
             {boomingTopics?.map((topic, i) => (
               <div key={i} className="card">
                 <Link href={`/Topic/${topic.TopicKey}`} className="link-accent">{topic.TopicName}</Link>
-                <p className="muted">{topic.EngagementCount} likes + comments today</p>
+                <p className="muted">Engagement Rating: {topic.EngagementCount}</p>
               </div>
             ))}
           </div>

@@ -71,13 +71,11 @@ export async function searchItems(query: string) {
         return [];
     }
 
-    // will need to create supabase functions that can take an array of item
-    // keys and return an array of their info. 
-    const { data } = (await supabase.rpc("get_item_info", { ItemKeys: itemKeys })) as {
+    const { data } = (await supabase.rpc("get_item_info_array", { ItemKeysIn: itemKeys })) as {
         data: { ItemKey: number; ItemName: string; PostRating: number }[] | null;
     };
 
-    const { data: images } = (await supabase.rpc("get_item_image", { ItemKeys: itemKeys })) as {
+    const { data: images } = (await supabase.rpc("get_item_image_array", { ItemKeysIn: itemKeys })) as {
         data: { ItemKey: number; PostImagePath: string }[] | null;
     };
 

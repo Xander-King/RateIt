@@ -72,13 +72,19 @@ export default async function Home() {
             <div className="flex flex-col gap-4">
               {RecentPosts?.map((post, i) => {
                 return (
-                  <div key={i} className="flex flex-col gap-1">
-                    <Link href={`/User/${post.UserKey}`} className="link-accent">{post.UserName}</Link>
-                    <Link href={`/Topic/${post.TopicKey}`} className="link-accent">{post.TopicName}</Link>
-                    <Link href={`/Item/${post.ItemKey}`} className="link-accent">{post.ItemName}</Link>
-                    <span className="stat">{post.PostRating} / 5</span>
-                    <p className="muted">{post.PostDescription}</p>
-                    <Link href={`/Post/${post.PostKey}`} className="link-accent">See Post</Link>
+                  <div key={i} className="card flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <Link href={`/User/${post.UserKey}`} className="link-accent">{post.UserName}</Link>
+                      <Link href={`/Topic/${post.TopicKey}`} className="link-accent">{post.TopicName}</Link>
+                    </div>
+                    <div className="flex items-baseline gap-2 text-left">
+                      <Link href={`/Item/${post.ItemKey}`} className="link-accent">{post.ItemName}</Link>
+                      <span className="stat">{post.PostRating} / 5</span>
+                    </div>
+                    <p className="muted text-left">{post.PostDescription}</p>
+                    <div className="flex justify-end">
+                      <Link href={`/Post/${post.PostKey}`} className="link-accent">See Post</Link>
+                    </div>
                   </div>
                 );
               })}
@@ -93,13 +99,19 @@ export default async function Home() {
                 </Link></h2>
               <div className="flex flex-col gap-4">
                 {feedPosts.map((post, i) => (
-                  <div key={i} className="card flex flex-col gap-1">
-                    <Link href={`/User/${post.UserKey}`} className="link-accent">{post.UserName}</Link>
-                    <Link href={`/Topic/${post.TopicKey}`} className="link-accent">{post.TopicName}</Link>
-                    <Link href={`/Item/${post.ItemKey}`} className="link-accent">{post.ItemName}</Link>
-                    <span className="stat">{post.PostRating} / 5</span>
-                    <p className="muted">{post.PostDescription}</p>
-                    <Link href={`/Post/${post.PostKey}`} className="link-accent">See Post</Link>
+                  <div key={i} className="card flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <Link href={`/User/${post.UserKey}`} className="link-accent">{post.UserName}</Link>
+                      <Link href={`/Topic/${post.TopicKey}`} className="link-accent">{post.TopicName}</Link>
+                    </div>
+                    <div className="flex items-baseline gap-2 text-left">
+                      <Link href={`/Item/${post.ItemKey}`} className="link-accent">{post.ItemName}</Link>
+                      <span className="stat">{post.PostRating} / 5</span>
+                    </div>
+                    <p className="muted text-left">{post.PostDescription}</p>
+                    <div className="flex justify-end">
+                      <Link href={`/Post/${post.PostKey}`} className="link-accent">See Post</Link>
+                    </div>
                   </div>
                 ))}
               </div>
